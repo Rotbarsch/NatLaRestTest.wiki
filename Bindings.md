@@ -4,6 +4,7 @@
   - [Class: BasicVariableBindings](#class-basicvariablebindings)
   - [Class: BoolVariableAssertions](#class-boolvariableassertions)
   - [Class: CollectionVariableAssertions](#class-collectionvariableassertions)
+  - [Class: CompareVariableAssertions](#class-comparevariableassertions)
   - [Class: DateTimeVariableBindings](#class-datetimevariablebindings)
   - [Class: DateTimeVariableManipulationBindings](#class-datetimevariablemanipulationbindings)
   - [Class: DebugBindings](#class-debugbindings)
@@ -17,7 +18,6 @@
   - [Class: JsonPathBindings](#class-jsonpathbindings)
   - [Class: JsonPathCollectionFilterBindings](#class-jsonpathcollectionfilterbindings)
   - [Class: JsonSchemaAssertions](#class-jsonschemaassertions)
-  - [Class: NumericVariableAssertions](#class-numericvariableassertions)
   - [Class: NumericVariableManipulationBindings](#class-numericvariablemanipulationbindings)
   - [Class: RandomNumberVariableBindings](#class-randomnumbervariablebindings)
   - [Class: RandomStringVariableBindings](#class-randomstringvariablebindings)
@@ -169,6 +169,7 @@ Step bindings for storing date/time based values into scenario variables.
 
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
+| GetComponentOfDate | When ^the '(.\*)' component of '([^']+)' is stored in variable '([^']+)'\\$ | When step: Extracts a specific component (e.g., year, month, day) from the provided date and stores it as a string in the specified variable.<br>            <br>             The following components are currently supported:<br>             Ticks,<br>             Date,<br>             Day,<br>             DayOfWeek,<br>             DayOfYear,<br>             Hour,<br>             Microsecond,<br>             Millisecond,<br>             Minute,<br>             Month,<br>             NanoSecond,<br>             Second,<br>             TimeOfDay,<br>             Year<br>*dateTimeComponent*: Component to extract.<br>*date*: Date to operate on.<br>*variableName*: Name of variable to store result in. |
 | SetCurrentDate | When ^the current date is stored in variable '([^']+)'\\$ | When step: Stores the current date/time as a string in the specified variable using the system default format.<br>*variableName*: The variable name to store the current date/time into. |
 | SetCurrentDateFormatted | When ^the current date is stored in variable '([^']+)' in format '([^']+)'\\$ | When step: Stores the current date/time as a string in the specified variable using the provided .NET date/time<br>                format string.<br>*variableName*: The variable name to store the formatted date/time into.<br>*dateFormat*: A .NET date/time format string (e.g., "yyyy-MM-dd"). |
 
@@ -285,6 +286,17 @@ Step bindings providing assertions for variables representing JSON arrays (eleme
 | AssertCollectionIsNotEmpty | Then the value of variable '(.\*)' has any elements | Then step: Asserts that the JSON array stored in the specified variable has at least one element.<br>*variableName*: The variable name containing a JSON array string. |
 
 
+<a id="class-natlaresttestbindingsassertionscomparevariableassertions"></a>
+## Class: NatLaRestTest.Bindings.Assertions.CompareVariableAssertions
+
+Step bindings providing numeric assertions on variables that store numeric values.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| VariableIsGreaterThan | Then the value of variable '(.\*)' is greater than '(.\*)' | Then step: Asserts that the numeric or date value stored in the specified variable is greater than the given value.<br>*variableName*: The variable name containing a numeric or date value.<br>*value*: The threshold value (exclusive). |
+| VariableIsLessThan | Then the value of variable '(.\*)' is less than '(.\*)' | Then step: Asserts that the numeric or date value stored in the specified variable is less than the given value.<br>*variableName*: The variable name containing a numeric or date value.<br>*value*: The threshold value (exclusive). |
+
+
 <a id="class-natlaresttestbindingsassertionshttpresponseassertionbindings"></a>
 ## Class: NatLaRestTest.Bindings.Assertions.HttpResponseAssertionBindings
 
@@ -317,17 +329,6 @@ Step bindings providing JSON Schema validation assertions for JSON stored in sce
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
 | AssertVariableConformsToJsonSchema | Then the value of variable '(.\*)' matches the JSON schema: | Then step: Asserts that the JSON stored in the specified variable conforms to the provided JSON Schema.<br>*variableName*: The variable containing the JSON document to validate.<br>*jsonSchema*: The JSON Schema to validate against. |
-
-
-<a id="class-natlaresttestbindingsassertionsnumericvariableassertions"></a>
-## Class: NatLaRestTest.Bindings.Assertions.NumericVariableAssertions
-
-Step bindings providing numeric assertions on variables that store numeric values.
-
-| MethodName | BindingValue | Comments |
-|------------|--------------|----------|
-| NumericVariableIsGreaterThan | Then the value of variable '(.\*)' is greater than '(.\*)' | Then step: Asserts that the numeric value stored in the specified variable is greater than the given value.<br>*variableName*: The variable name containing a numeric value.<br>*value*: The threshold value (exclusive). |
-| NumericVariableIsLessThan | Then the value of variable '(.\*)' is less than '(.\*)' | Then step: Asserts that the numeric value stored in the specified variable is less than the given value.<br>*variableName*: The variable name containing a numeric value.<br>*value*: The threshold value (exclusive). |
 
 
 <a id="class-natlaresttestbindingsassertionsregexassertions"></a>
