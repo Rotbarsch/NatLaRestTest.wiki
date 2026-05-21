@@ -4,6 +4,7 @@
   - [Class: BasicVariableBindings](#class-basicvariablebindings)
   - [Class: BoolVariableAssertions](#class-boolvariableassertions)
   - [Class: CollectionVariableAssertions](#class-collectionvariableassertions)
+  - [Class: CollectionVariableBindings](#class-collectionvariablebindings)
   - [Class: CompareVariableAssertions](#class-comparevariableassertions)
   - [Class: DateTimeVariableBindings](#class-datetimevariablebindings)
   - [Class: DateTimeVariableManipulationBindings](#class-datetimevariablemanipulationbindings)
@@ -43,6 +44,16 @@ Step bindings for setting scenario variables to explicit string values (single l
 | SetVariableManually | When the value '(.\*)' is stored in variable '(.\*)' | When step: Sets the specified scenario variable to the provided string value.<br>            Set variables can be resolved in every binding parameter (multi-line or enclosed in single quotes) using the syntax: \\$(variableName).<br>*value*: The value to assign to the variable.<br>*variableName*: The name of the variable to set. |
 | SetVariableManuallyMultiline | When the following value is stored in variable '(.\*)': | When step: Sets the specified scenario variable to the provided multiline string value.<br>            Set variables can be resolved in every binding parameter (multi-line or enclosed in single quotes) using the syntax: \\$(variableName).<br>*variableName*: The name of the variable to set.<br>*value*: The value to assign to the variable. |
 | SetVariableNull | When the value of variable '(.\*)' is set to null | When step: Sets the specified scenario variable to null.<br>*variableName*: The name of the variable to set. |
+
+
+<a id="class-natlaresttestbindingsactionscollectionvariablebindings"></a>
+## Class: NatLaRestTest.Bindings.Actions.CollectionVariableBindings
+
+Step bindings for actions on collection variables (e.g., lists of items).
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| StoreCollectionLengthInVariable | When the length of collection variable '(.\*)' is stored in variable '(.\*)' | Gets the length of the collection stored in the specified variable and stores it in another variable.<br>*collectionVariableName*: Name of the variable holding the collection.<br>*targetVariableName*: Name of the variable receiving the value. |
 
 
 <a id="class-natlaresttestbindingsactionshttpclientrequestbindings"></a>
