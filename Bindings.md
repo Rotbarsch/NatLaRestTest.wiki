@@ -10,6 +10,7 @@
   - [Class: DateTimeVariableManipulationBindings](#class-datetimevariablemanipulationbindings)
   - [Class: DebugBindings](#class-debugbindings)
   - [Class: HttpClientConfigurationBindings](#class-httpclientconfigurationbindings)
+  - [Class: HttpClientFormBindings](#class-httpclientformbindings)
   - [Class: HttpClientRequestBindings](#class-httpclientrequestbindings)
   - [Class: HttpClientRequestStreamBindings](#class-httpclientrequeststreambindings)
   - [Class: HttpResponseAssertionBindings](#class-httpresponseassertionbindings)
@@ -54,6 +55,19 @@ Step bindings for actions on collection variables (e.g., lists of items).
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
 | StoreCollectionLengthInVariable | When the length of collection variable '(.\*)' is stored in variable '(.\*)' | Gets the length of the collection stored in the specified variable and stores it in another variable.<br>*collectionVariableName*: Name of the variable holding the collection.<br>*targetVariableName*: Name of the variable receiving the value. |
+
+
+<a id="class-natlaresttestbindingsactionshttpclientformbindings"></a>
+## Class: NatLaRestTest.Bindings.Actions.HttpClientFormBindings
+
+Step bindings for sending HTTP requests with form content specified as key-value pairs in a data table.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| SendFormRequest | When ^a '([^']\*)' request is made to '([^']\*)' with the following form content:\\$ | When step: Sends an HTTP request with form content specified as key-value pairs in a data table.<br>                Example:<br>                \\| Key   \\| Value   \\|<br>                \\| Name  \\| John    \\|<br>                \\| Age   \\| 30      \\|<br>*httpMethod*: The HTTP method (e.g., POST, PUT).<br>*url*: The absolute or relative URL to request.<br>*formContent*: The form content as key-value pairs. |
+| SendFormRequest | When ^a request is made to '([^']\*)' with the following form content:\\$ | When step: Sends an HTTP POST request with form content specified as key-value pairs in a data table.<br>                Example:<br>                \\| Key   \\| Value   \\|<br>                \\| Name  \\| John    \\|<br>                \\| Age   \\| 30      \\|<br>*url*: The absolute or relative URL to request.<br>*formContent*: The form content as key-value pairs. |
+| SendFormRequestWithContentType | When ^a '([^']\*)' request is made to '([^']\*)' with content type '(.\*)' and the following form content:\\$ | When step: Sends an HTTP request with form content specified as key-value pairs in a data table.<br>                Example:<br>                \\| Key   \\| Value   \\|<br>                \\| Name  \\| John    \\|<br>                \\| Age   \\| 30      \\|<br>*httpMethod*: The HTTP method (e.g., POST, PUT).<br>*url*: The absolute or relative URL to request.<br>*contentType*: The content type of the form data.<br>*formContent*: The form content as key-value pairs. |
+| SendFormRequestWithContentType | When ^a request is made to '([^']\*)' with content type '(.\*)' and the following form content:\\$ | When step: Sends an HTTP POST request with form content specified as key-value pairs in a data table.<br>                Example:<br>                \\| Key   \\| Value   \\|<br>                \\| Name  \\| John    \\|<br>                \\| Age   \\| 30      \\|<br>*url*: The absolute or relative URL to request.<br>*contentType*: The content type of the form data.<br>*formContent*: The form content as key-value pairs. |
 
 
 <a id="class-natlaresttestbindingsactionshttpclientrequestbindings"></a>
