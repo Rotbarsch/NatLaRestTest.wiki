@@ -333,6 +333,10 @@ Step bindings providing assertions for the current HTTP response (status success
 |------------|--------------|----------|
 | AssertResponseCode | Then the response code equals '(.\*)' | Then step: Asserts that the current HTTP response status code equals the expected value.<br>*code*: The expected HTTP status code (e.g., 200). |
 | AssertResponseCodeIsNot | Then the response code does not equal '(.\*)' | Then step: Asserts that the current HTTP response status code does not equal the specified value.<br>*code*: The HTTP status code that must not match. |
+| AssertResponseContentHeaderExists | Then the response has the content header '(.\*)' | Then step: Asserts that the current HTTP response contains the specified content header.<br>*headerName*: The name of the content header to check for (e.g., "Content-Type"). |
+| AssertResponseContentHeaderNotExists | Then the response does not have the content header '(.\*)' | Then step: Asserts that the current HTTP response does not contain the specified content header.<br>*headerName*: The name of the content header that must not be present (e.g., "Content-Type"). |
+| AssertResponseHeaderExists | Then the response has the header '(.\*)' | Then step: Asserts that the current HTTP response contains the specified response header.<br>*headerName*: The name of the response header to check for (e.g., "Authorization"). |
+| AssertResponseHeaderNotExists | Then the response does not have the header '(.\*)' | Then step: Asserts that the current HTTP response does not contain the specified response header.<br>*headerName*: The name of the response header that must not be present (e.g., "Authorization"). |
 | ResponseIsNotSuccess | Then the response does not indicate success | Then step: Asserts that the current HTTP response exists and does not indicate success. |
 | ResponseIsSuccess | Then the response indicates success | Then step: Asserts that the current HTTP response exists and indicates success (2xx status). |
 
