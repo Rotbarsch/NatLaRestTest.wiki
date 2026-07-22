@@ -208,8 +208,8 @@ Step bindings for generating and storing random numeric values in scenario varia
 
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
-| SetRandomDoubleInRange | When a random double between '(.\*)' and '(.\*)' is stored in variable '(.\*)' | When step: Generates a random double within the inclusive lower and exclusive upper bounds and stores it in the<br>                specified variable.<br>*minValue*: The inclusive lower bound of the random range.<br>*maxValue*: The exclusive upper bound of the random range.<br>*variableName*: The variable name to store the generated double value. |
-| SetRandomNumberInRange | When a random integer between '(.\*)' and '(.\*)' is stored in variable '(.\*)' | When step: Generates a random integer within the inclusive lower/upper bounds and stores it in the specified<br>                variable.<br>*minValue*: The inclusive lower bound of the random range.<br>*maxValue*: The exclusive upper bound of the random range.<br>*variableName*: The variable name to store the generated integer value. |
+| SetRandomDoubleInRange | When a random double between '(.\*)' and '(.\*)' is stored in variable '(.\*)' | When step: Generates a random double within the inclusive lower and exclusive upper bounds and stores it in the<br>                specified variable.<br>*minValueAsString*: The inclusive lower bound of the random range.<br>*maxValueAsString*: The exclusive upper bound of the random range.<br>*variableName*: The variable name to store the generated double value. |
+| SetRandomNumberInRange | When a random integer between '(.\*)' and '(.\*)' is stored in variable '(.\*)' | When step: Generates a random integer within the inclusive lower/upper bounds and stores it in the specified<br>                variable.<br>*minValueAsString*: The inclusive lower bound of the random range.<br>*maxValueAsString*: The exclusive upper bound of the random range.<br>*variableName*: The variable name to store the generated integer value. |
 
 
 <a id="class-natlaresttestbindingsactionssetvariableactionsrandomstringvariablebindings"></a>
@@ -274,7 +274,7 @@ Step bindings for pausing test execution.
 
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
-| Wait | When test execution is paused for '(.\*)' seconds | When step: Pauses test execution for the specified number of seconds.<br>*secondsToWait*: Amount of seconds to wait. |
+| Wait | When test execution is paused for '(.\*)' seconds | When step: Pauses test execution for the specified number of seconds.<br>*secondsToWaitAsString*: Amount of seconds to wait. |
 
 
 <a id="class-natlaresttestbindingsassertionsbasicvariableassertions"></a>
@@ -331,8 +331,8 @@ Step bindings providing assertions for the current HTTP response (status success
 
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
-| AssertResponseCode | Then the response code equals '(.\*)' | Then step: Asserts that the current HTTP response status code equals the expected value.<br>*code*: The expected HTTP status code (e.g., 200). |
-| AssertResponseCodeIsNot | Then the response code does not equal '(.\*)' | Then step: Asserts that the current HTTP response status code does not equal the specified value.<br>*code*: The HTTP status code that must not match. |
+| AssertResponseCode | Then the response code equals '(.\*)' | Then step: Asserts that the current HTTP response status code equals the expected value.<br>*codeAsString*: The expected HTTP status code (e.g., 200). |
+| AssertResponseCodeIsNot | Then the response code does not equal '(.\*)' | Then step: Asserts that the current HTTP response status code does not equal the specified value.<br>*codeAsString*: The HTTP status code that must not match. |
 | AssertResponseContentHeaderExists | Then the response has the content header '(.\*)' | Then step: Asserts that the current HTTP response contains the specified content header.<br>*headerName*: The name of the content header to check for (e.g., "Content-Type"). |
 | AssertResponseContentHeaderNotExists | Then the response does not have the content header '(.\*)' | Then step: Asserts that the current HTTP response does not contain the specified content header.<br>*headerName*: The name of the content header that must not be present (e.g., "Content-Type"). |
 | AssertResponseHeaderExists | Then the response has the header '(.\*)' | Then step: Asserts that the current HTTP response contains the specified response header.<br>*headerName*: The name of the response header to check for (e.g., "Authorization"). |
@@ -413,7 +413,7 @@ Step bindings to configure the shared HTTP client used across scenarios (base UR
 | RemoveDefaultHeader | Given the default header '(.\*)' is removed | Given step: Removes a default request header from the shared HTTP client.<br>*headerName*: Name of the header to remove from following requests. |
 | SetBaseUrl | Given the base URL '(.\*)' | Given step: Configures the base address used by the shared HTTP client.<br>*baseUrl*: The absolute base URL (e.g., https://api.example.com). |
 | SetDefaultHeader | Given the default header '(.\*)' with value '(.\*)' | Given step: Adds a default request header to the shared HTTP client.<br>*headerName*: The name of the header to add.<br>*headerValue*: The value of the header. |
-| SetDefaultTimeout | Given the default timeout of '(.\*)' seconds | Given step: Sets the default timeout for HTTP requests executed by the shared HTTP client.<br>*seconds*: The timeout value in seconds. |
+| SetDefaultTimeout | Given the default timeout of '(.\*)' seconds | Given step: Sets the default timeout for HTTP requests executed by the shared HTTP client.<br>*secondsAsString*: The timeout value in seconds. |
 
 
 <a id="class-natlaresttestbindingsutilitydebugbindings"></a>
