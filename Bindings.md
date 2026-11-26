@@ -1,5 +1,6 @@
 ## Table of Contents
 - [Namespace: NatLaRestTest.Bindings](#namespace-natlaresttestbindings)
+  - [Class: HttpClientConcurrentRequestBindings](#class-httpclientconcurrentrequestbindings)
   - [Class: HttpClientConfigurationBindings](#class-httpclientconfigurationbindings)
   - [Class: HttpClientFormBindings](#class-httpclientformbindings)
   - [Class: HttpClientRequestBindings](#class-httpclientrequestbindings)
@@ -10,6 +11,16 @@
 
 <a id="namespace-natlaresttestbindings"></a>
 # Namespace: NatLaRestTest.Bindings
+
+<a id="class-natlaresttestbindingsactionshttpclientconcurrentrequestbindings"></a>
+## Class: NatLaRestTest.Bindings.Actions.HttpClientConcurrentRequestBindings
+
+Sends multiple HTTP requests concurrently and stores each response independently.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| SendRequestsConcurrently | When the following HTTP requests are sent concurrently: | Sends one request per table row. Required columns are HTTP method, Request URL, Body,<br>            Response code variable, and Response body variable. The optional Headers column accepts<br>            semicolon-separated key=value pairs; quote values containing semicolons. Row headers<br>            override configured default headers. Non-empty bodies default to application/json.<br>*requests*: A table containing the requests to send concurrently. |
+
 
 <a id="class-natlaresttestbindingsactionshttpclientformbindings"></a>
 ## Class: NatLaRestTest.Bindings.Actions.HttpClientFormBindings
@@ -46,6 +57,7 @@ Step bindings for uploading files as stream content in HTTP requests.
 | UploadFile | When ^a '([^']\*)' request is made to '([^']\*)' with the contents of file '([^']\*)' as stream content\\$ | When step: Sends an HTTP request and uploads the contents of a file as stream content.<br>*httpMethod*: The HTTP method (e.g., POST, PUT).<br>*url*: The absolute or relative URL to request.<br>*fileName*: The path to the file whose contents will be uploaded. |
 | UploadFile | When ^a '([^']\*)' request is made to '([^']\*)' with the contents of file '([^']\*)' as stream content with content type '([^']\*)'\\$ | When step: Sends an HTTP request and uploads the contents of a file as stream content with an explicit content<br>                type.<br>*httpMethod*: The HTTP method (e.g., POST, PUT).<br>*url*: The absolute or relative URL to request.<br>*fileName*: The path to the file whose contents will be uploaded.<br>*contentType*: The content type for the stream part. |
 | UploadFileWithFormFieldName | When ^a '([^']\*)' request is made to '([^']\*)' with the contents of file '([^']\*)' as stream content with content type '([^']\*)' and form field name '([^']\*)'\\$ | When step: Sends an HTTP request and uploads the contents of a file as stream content with an explicit content<br>                type and form field name.<br>*httpMethod*: The HTTP method (e.g., POST, PUT).<br>*url*: The absolute or relative URL to request.<br>*fileName*: The path to the file whose contents will be uploaded.<br>*contentType*: The content type for the stream part.<br>*formFieldName*: The form field name for the file part. |
+| UploadStringContentAsMultipartFile | When ^a '([^']\*)' request is made to '([^']\*)' with string content '([^']\*)' as multipart file '([^']\*)' with content type '([^']\*)' and form field name '([^']\*)'\\$ | When step: Uploads string content as a multipart file part directly from memory.<br>                The string is encoded as UTF-8 and is not written to a temporary file.<br>*httpMethod*: The HTTP method (e.g., POST or PUT).<br>*url*: The absolute or relative URL to request.<br>*fileContent*: The text payload to upload.<br>*fileName*: The filename reported for the multipart file part.<br>*contentType*: The MIME type for the multipart file part.<br>*formFieldName*: The multipart form field name. |
 
 
 <a id="class-natlaresttestbindingsactionshttpresponsestreambindings"></a>
